@@ -28,6 +28,28 @@ class InstallTests(unittest.TestCase):
         self.assertTrue(all(x.is_symlink() for x in links))
         self.assertTrue((links[0]/'SKILL.md').samefile(links[1]/'SKILL.md'))
 
+    def test_study_is_opt_in_and_survives_regular_setup(self):
+        both = {'claude', 'codex'}
+        links = [self.home/base/'skills/study-design' for base in ('.agents', '.claude')]
+        bootstrap.install(both)
+        self.assertFalse(any(path.is_symlink() for path in links))
+        bootstrap.install({'codex'}, study_design=True)
+        self.assertTrue(links[0].is_symlink())
+        self.assertFalse(links[1].is_symlink())
+        bootstrap.install(both, study_design=True)
+        bootstrap.install(both)
+        for link in links:
+            self.assertTrue((link/'SKILL.md').samefile(bootstrap.ROOT/'skills/study-design/SKILL.md'))
+
+    def test_study_conflict_checked_before_any_writes(self):
+        local = self.home/'.claude/skills/study-design'
+        local.mkdir(parents=True)
+        (local/'SKILL.md').write_text('custom')
+        with self.assertRaises(ValueError):
+            bootstrap.install({'claude','codex'}, study_design=True)
+        self.assertFalse((self.home/'.agents').exists())
+        self.assertEqual((local/'SKILL.md').read_text(), 'custom')
+
     def test_preview(self):
         bootstrap.install({'claude'},preview=True)
         self.assertEqual(list(self.home.iterdir()),[])

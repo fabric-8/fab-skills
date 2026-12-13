@@ -59,8 +59,15 @@ def verify():
     ],lambda x:x.get('type')=='control_response')
     commands = [s['name'] for s in claude['response']['response']['commands']]
     problems=[]
-    for provider,items in [('Claude',commands),('Codex',enabled)]:
-        for name in sorted(NAMES):
+    study = Path(__file__).resolve().parent / "skills/study-design"
+    checked = []
+    for provider,items,base in [('Claude',commands,'.claude'),('Codex',enabled,'.agents')]:
+        names = NAMES
+        link = HOME / base / 'skills/study-design'
+        if link.is_symlink() and link.resolve() == study:
+            names = NAMES | {'study-design'}
+            checked.append(provider)
+        for name in sorted(names):
             if items.count(name)!=1:
                 problems.append(f'{provider} found {items.count(name)} enabled entries for {name}')
     for name in DESIGN | {'extract-workflow'}:
@@ -74,7 +81,10 @@ def verify():
                 problems.append('Check manual-only invocation for '+name)
     if problems:
         raise RuntimeError(', '.join(problems))
-    return 'Both provider registries include the seven shared skills and Every ce-plan'
+    result = 'Both provider registries include the seven shared skills and Every ce-plan'
+    if checked:
+        result += '. Study Design verified for ' + ' and '.join(checked)
+    return result
 
 
 if __name__ == '__main__':

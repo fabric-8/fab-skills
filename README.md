@@ -12,7 +12,7 @@ Give an agent the skill and a request like this one.
 
 The agent should keep the inspection rule, propose equivalent recording steps for each site and identify questions the example leaves open. You can try it without an account or API key.
 
-## Install one skill
+## Install skills
 
 Copy the entire [extract-workflow directory](skills/extract-workflow) into a compatible agent's skills directory. The instructions also work as a standalone prompt. No setup script is required.
 
@@ -24,6 +24,8 @@ On macOS or Linux with Python 3.9+, keep this checkout in a stable location and 
 ./setup --target codex
 ./setup --target both
 ```
+
+To add Study Design alongside Extract Workflow for both providers, run `./setup --target both --study-design`. The same flag works with a single target or with `--full`. Opt in once on each machine. Both providers read the same checkout, so updates to a followed checkout apply to the linked skills. Omitting the flag on later runs preserves existing links.
 
 With no flags, `./setup` detects installed providers. The basic installation creates local links only. It never schedules a job or installs plugins.
 
@@ -74,7 +76,7 @@ To resume, run `launchctl enable "gui/$(id -u)/local.fab.skill-maintenance"` and
 
 ## License
 
-Fab Skills and the standalone Extract Workflow skill are available under the [MIT License](LICENSE). Optional third-party skills and plugins retain their own licenses.
+Fab Skills, both standalone skills and the evaluation tools are available under the [MIT License](LICENSE). Optional third-party skills and plugins retain their own licenses.
 
 ## Compare skill revisions
 

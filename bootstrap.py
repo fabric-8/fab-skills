@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent
 HOME = Path.home()
 SUPPORT = HOME / "Library/Application Support/FabSkills"
 WORKFLOW = "extract-workflow"
+STUDY = "study-design"
 
 
 def exists(path):
@@ -53,17 +54,18 @@ def resolve_targets(target):
     return found
 
 
-def install(targets, full=False, preview=False):
-    skill = ROOT / "skills" / WORKFLOW
-    if not (skill / "SKILL.md").is_file():
-        raise ValueError("Missing portable skill")
+def install(targets, full=False, preview=False, study_design=False):
     shared = HOME / ".agents/skills"
     claude = Path(os.environ.get("CLAUDE_CONFIG_DIR") or HOME / ".claude") / "skills"
     links = []
-    if "codex" in targets:
-        links.append((shared / WORKFLOW, skill))
-    if "claude" in targets:
-        links.append((claude / WORKFLOW, skill))
+    for name in ((WORKFLOW, STUDY) if study_design else (WORKFLOW,)):
+        skill = ROOT / "skills" / name
+        if not (skill / "SKILL.md").is_file():
+            raise ValueError(f"Missing portable skill: {name}")
+        if "codex" in targets:
+            links.append((shared / name, skill))
+        if "claude" in targets:
+            links.append((claude / name, skill))
     record = SUPPORT / "managed.json"
     previous = json.loads(record.read_text()) if full and record.exists() else {}
     pending = {}
@@ -157,6 +159,7 @@ def ensure_every():
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target",choices=["auto","claude","codex","both"],default="auto")
+    parser.add_argument("--study-design", action="store_true", help="also link Study Design for the selected providers")
     parser.add_argument("--full",action="store_true",help="macOS with both providers: add six pinned skills, native Every and weekly checks")
     parser.add_argument("--follow",action="store_true",help="opt into automatic clean main updates from this trusted clone at login and weekly")
     parser.add_argument("--dry-run",action="store_true",help="preview link targets without changes or network calls")
@@ -174,7 +177,7 @@ def main():
         if args.follow:
             from sync import origin
             print("Trusted source for login and weekly checks:",origin())
-    install(targets,args.full,args.dry_run)
+    install(targets, args.full, args.dry_run, study_design=args.study_design)
     if args.full and not args.dry_run:
         ensure_every()
         from discovery import verify
