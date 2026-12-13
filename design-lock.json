@@ -1,0 +1,69 @@
+{
+  "sources": {
+    "davepoon/buildwithclaude": {
+      "revision": "21098b3a63f582a3e44873f8ebe6ac5edc34f023",
+      "license": "MIT",
+      "license_sha256": "8efd864bb5e08dc3065eb70e507a9337ec640dc7637195ab558777838fb8ba43"
+    },
+    "emilkowalski/skills": {
+      "revision": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "license": "MIT",
+      "license_sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b"
+    }
+  },
+  "manual_invocation_sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+  "skills": {
+    "macos-design": {
+      "source": "davepoon/buildwithclaude",
+      "path": "plugins/all-skills/skills/macos-design",
+      "claude_alias": "macos-native-ui-design",
+      "files": {
+        "SKILL.md": "37d9136b183888c1ebaf0c0581f2402857bb9670dae1b1bc0756f2b4f0bed183",
+        "references/interaction-patterns.md": "ed9745bdf1ac49d986f1caccc60c08ba9c0f05bfded850ad7091f3ca887c7f5d",
+        "references/layout-and-composition.md": "8606fc0a7a3d333dc59110490e6269c182cf521cceb2b45b13896ba770984136",
+        "references/visual-design.md": "07d2a69ed5b53fcc261e7c25f2a958b7c84b4df3ed6f50ebe29d77e38cfa5a2b"
+      }
+    },
+    "prototype": {
+      "source": "emilkowalski/skills",
+      "path": "skills/prototype",
+      "manual_invocation": true,
+      "files": {
+        "PICKER.md": "6c1d7a8d1f34dbc83a2e2068cd49f42107f1d02fb4e80369bb4e978d1e026b8d",
+        "SKILL.md": "2b70c6a84f7dea0edee9be47987684437ebc7aa7d999c0b889b146318bd549b4"
+      }
+    },
+    "pick-ui-library": {
+      "source": "emilkowalski/skills",
+      "path": "skills/pick-ui-library",
+      "manual_invocation": true,
+      "files": {
+        "SKILL.md": "6a563113a951c2b06a2c67065070abab88e5ddc75ee1b44b75dec525c31308fc"
+      }
+    },
+    "review-animations": {
+      "source": "emilkowalski/skills",
+      "path": "skills/review-animations",
+      "manual_invocation": true,
+      "files": {
+        "SKILL.md": "1b883627bc5b1fc7ed0b37dd5277ca37195b678e0474429af91129a179235d2f",
+        "STANDARDS.md": "2d2c28e9fe98dd55a879bafa1684827c812eb31f6b63fe578141d3978ddc664e"
+      }
+    },
+    "gestures": {
+      "source": "emilkowalski/skills",
+      "path": "skills/gestures",
+      "files": {
+        "SKILL.md": "7fc38441b4ee9b1cb23c19f57ea879c26c043a247d289979ac91368b1787a6ea"
+      }
+    },
+    "choreograph": {
+      "source": "emilkowalski/skills",
+      "path": "skills/choreograph",
+      "files": {
+        "RECIPES.md": "c256ff760f42d905b19f97becd2c0caaf40a95b41b49770c973281374c9600cf",
+        "SKILL.md": "3e59090b754b2782e4a12d1f592f972b631d2c7718934e9b5ae27bb3a0276072"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Extract Workflow"
+  short_description: "Turn examples from any source into a reusable procedure"
+  default_prompt: "Use $extract-workflow to extract a repeatable method from these examples, show what is uncertain, and propose a test."
