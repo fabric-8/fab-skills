@@ -69,3 +69,7 @@ launchctl bootout "gui/$(id -u)/local.fab.skill-maintenance"
 ```
 
 To resume, run `launchctl enable "gui/$(id -u)/local.fab.skill-maintenance"` and repeat the same setup command you chose. The software does not change settings in a running chat.
+
+## License
+
+Fab Skills and the standalone Extract Workflow skill are available under the [MIT License](LICENSE). Optional third-party skills and plugins retain their own licenses.
