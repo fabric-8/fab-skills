@@ -2,7 +2,9 @@
 
 Take a useful example and turn it into a procedure someone else can try. The [Extract Workflow skill](skills/extract-workflow/SKILL.md) works with the text you give it. It also has optional tools for files and Readwise Reader.
 
-## Try it with plain text
+The [Study Design skill](skills/study-design/SKILL.md) helps you borrow a useful principle from a visual reference. Try giving it a concert program and asking what would make a busy departures board easier to scan. A description works too. Copy the [whole skill directory](skills/study-design) to use it independently. It is optional and outside the default installation profiles.
+
+## Try Extract Workflow with plain text
 
 Give an agent the skill and a request like this one.
 
@@ -73,3 +75,12 @@ To resume, run `launchctl enable "gui/$(id -u)/local.fab.skill-maintenance"` and
 ## License
 
 Fab Skills and the standalone Extract Workflow skill are available under the [MIT License](LICENSE). Optional third-party skills and plugins retain their own licenses.
+
+## Compare skill revisions
+
+[Prepare blind review sheets](evaluations/README.md) with the offline scorecard tool. It accepts both sample sets in this repository. It does not submit model prompts or grade answers.
+
+```sh
+python3 evaluations/scorecards.py skills/study-design/evals/evals.json prompts
+python3 evaluations/scorecards.py skills/study-design/evals/evals.json review
+```

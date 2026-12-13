@@ -1,0 +1,4 @@
+interface:
+  display_name: "Study Design"
+  short_description: "Turn design references into testable choices"
+  default_prompt: "Use $study-design to extract a transferable principle from these references and apply it to one target state."
